@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Assinaturas de E-mail</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #002182;
+            --primary-light: #e6ebf8;
+            --secondary: #fd6c03;
+            --secondary-light: #fff0e6;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            background: #ffffff;
+            padding: 1.5rem 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-badge span {
+            color: var(--secondary);
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        }
+
+        .panel-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"], input[type="file"], select, input[type="color"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: all 0.2s;
+            background-color: #ffffff;
+        }
+
+        input[type="color"] {
+            height: 3rem;
+            padding: 0.25rem;
+            cursor: pointer;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 33, 130, 0.15);
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .radio-card {
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .radio-card input {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            accent-color: var(--primary);
+        }
+
+        .radio-card.active {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .radio-card-title {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .radio-card-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .preview-box {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 0.75rem;
+            padding: 2.5rem;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .preview-badge {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: #e2e8f0;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            text-transform: uppercase;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #001a66;
+            box-shadow: 0 4px 12px rgba(0, 33, 130, 0.2);
+        }
+
+        .instructions {
+            background: var(--light);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin-top: 1.5rem;
+        }
+
+        .instructions h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .instructions ol {
+            padding-left: 1.25rem;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--dark);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(1rem);
+            transition: all 0.3s;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            background: #ffffff;
+            transition: all 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: var(--light);
+        }
+
+        .custom-logo-preview {
+            max-height: 80px;
+            max-width: 150px;
+            margin-top: 0.5rem;
+            display: none;
+            border: 1px solid var(--border);
+            padding: 4px;
+            border-radius: 4px;
+            background: white;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="logo-badge">mta<span>bi</span></div>
+            <h1>Gerador de Assinaturas de E-mail</h1>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
+            Desenvolvido por <a href="https://github.com/mauriciomtabi" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: 700;">MTABI</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Configuration Panel -->
+        <div class="panel">
+            <div class="panel-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                    <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+                Personalizar Dados
+            </div>
+
+            <label>Modelo da Assinatura</label>
+            <div class="radio-group">
+                <div class="radio-card active" onclick="selectModel('model1')" id="card_model1">
+                    <input type="radio" name="model" value="model1" checked>
+                    <div class="radio-card-title">Modelo Lateral</div>
+                    <div class="radio-card-desc">Logo à esquerda com divisória vertical</div>
+                </div>
+                <div class="radio-card" onclick="selectModel('model2')" id="card_model2">
+                    <input type="radio" name="model" value="model2">
+                    <div class="radio-card-title">Modelo Empilhado</div>
+                    <div class="radio-card-desc">Logo no topo com contatos empilhados</div>
+                </div>
+            </div>
+
+            <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label for="input_name">Nome</label>
+                    <input type="text" id="input_name" value="Nome" oninput="updateSignature()">
+                </div>
+                <div>
+                    <label for="input_lastname">Sobrenome</label>
+                    <input type="text" id="input_lastname" value="Sobrenome" oninput="updateSignature()">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="input_role">Cargo / Setor</label>
+                <input type="text" id="input_role" value="Cargo / Departamento" oninput="updateSignature()">
+            </div>
+
+            <div class="form-group">
+                <label for="input_phone">Telefone</label>
+                <input type="text" id="input_phone" value="+55 11 99999-9999" oninput="updateSignature()">
+            </div>
+
+            <div class="form-group">
+                <label for="input_email">E-mail</label>
+                <input type="text" id="input_email" value="nome.sobrenome@empresa.com.br" oninput="updateSignature()">
+            </div>
+
+            <div class="form-group">
+                <label for="input_website">Website</label>
+                <input type="text" id="input_website" value="www.suaempresa.com.br" oninput="updateSignature()">
+            </div>
+
+            <div class="form-group">
+                <label for="input_linkedin">Link do LinkedIn</label>
+                <input type="text" id="input_linkedin" value="https://linkedin.com/company/suaempresa" placeholder="Deixe em branco para ocultar" oninput="updateSignature()">
+            </div>
+
+            <!-- Custom Colors -->
+            <div class="form-group" style="border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label for="input_color_primary">Cor Primária (Nome e Divisor)</label>
+                    <input type="color" id="input_color_primary" value="#002182" oninput="updateColors(); updateSignature();">
+                </div>
+                <div>
+                    <label for="input_color_secondary">Cor Secundária (Linha de Destaque)</label>
+                    <input type="color" id="input_color_secondary" value="#fd6c03" oninput="updateColors(); updateSignature();">
+                </div>
+            </div>
+
+            <!-- Logo Changer Feature -->
+            <div class="form-group" style="border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 1.5rem;">
+                <label for="input_logo_source">Imagem do Logo</label>
+                <select id="input_logo_source" onchange="toggleLogoSource()">
+                    <option value="default">Logo de Demonstração</option>
+                    <option value="custom_file">Enviar imagem do meu computador...</option>
+                    <option value="custom_url">Link da imagem na web (URL)...</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="logo_url_group" style="display: none;">
+                <label for="input_custom_logo_url">Endereço (URL) da imagem do logo</label>
+                <input type="text" id="input_custom_logo_url" placeholder="https://exemplo.com.br/logo.png" oninput="updateSignature()">
+            </div>
+
+            <div class="form-group" id="logo_file_group" style="display: none;">
+                <label>Carregar arquivo de imagem (.png, .jpg, .svg)</label>
+                <div class="upload-area" onclick="triggerFileInput()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin: 0 auto 0.5rem; color: var(--text-muted);">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                    </svg>
+                    <span id="upload_text" style="font-size: 0.85rem; font-weight: 500;">Escolha uma imagem</span>
+                    <input type="file" id="input_custom_logo_file" accept="image/*" style="display: none;" onchange="handleLogoUpload(event)">
+                </div>
+                <img id="custom_logo_thumb" class="custom-logo-preview" alt="Miniatura do Logo">
+            </div>
+
+            <!-- General Image Hosting Option -->
+            <div class="form-group" style="border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 1.5rem;">
+                <label for="input_image_type">Hospedagem das Imagens Gerais (Ícones)</label>
+                <select id="input_image_type" onchange="toggleImageType()">
+                    <option value="base64">Imagens Embutidas (Base64) - Pronto para usar</option>
+                    <option value="hosted">Imagens Online (URLs) - Recomendado para Outlook</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="url_base_group" style="display: none;">
+                <label for="input_url_base">URL Base das Imagens (com barra no final)</label>
+                <input type="text" id="input_url_base" value="https://suaempresa.com.br/assinaturas/" oninput="updateSignature()">
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">
+                    Faça o upload do logo e ícones na mesma pasta e aponte esta URL para ela.
+                </p>
+            </div>
+        </div>
+
+        <!-- Preview Panel -->
+        <div class="panel">
+            <div class="panel-title" style="justify-content: space-between;">
+                <span style="display: flex; align-items: center; gap: 0.5rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    Visualização da Assinatura
+                </span>
+            </div>
+
+            <div class="preview-box">
+                <span class="preview-badge">Pré-visualização</span>
+                <div id="signature_container">
+                    <!-- Live Signature HTML will go here -->
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="copySignature()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copiar Assinatura
+            </button>
+
+            <div class="instructions">
+                <h3>Como utilizar esta assinatura:</h3>
+                <ol>
+                    <li>Clique no botão <strong>"Copiar Assinatura"</strong>. Isso copiará a assinatura formatada.</li>
+                    <li>Abra seu cliente de e-mail (Outlook, Gmail, Thunderbird, etc.).</li>
+                    <li>Vá nas <strong>Configurações de Assinatura</strong>.</li>
+                    <li>Pressione <strong>Ctrl + V</strong> (ou colar) na caixa de edição da assinatura.</li>
+                    <li>Salve e pronto!</li>
+                </ol>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; font-weight: 500;">
+                    * No Outlook Desktop, se as imagens não carregarem por Base64, selecione a opção <strong>"Imagens Online (URLs)"</strong>, hospede as imagens no servidor de vocês e insira a URL correspondente.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Copiado com sucesso!</div>
+
+    <footer>
+        Desenvolvido por <a href="https://github.com/mauriciomtabi" target="_blank">MTABI</a>
+    </footer>
+
+    <script>
+        // Embed the base64 data generated by python script
+        const IMAGES = {
+            logo_placeholder: "data:image/png;base64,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",
+            icon_phone: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAOCAYAAADwikbvAAABgklEQVR4nJ2RsUuVURjGf+/5vuunV2ywQScHIwitISInW1xFJcRBcNGhxSb/hCBqqsFwyKVBDAKnhjaVlogaDBKpaNAQUVEUr9d7++53nvg+8KpgevGBc+C8nN/znvc8Jomryp0+qHQgvzgpHe7U5GjHnbWxLKb70P4m3OzBRmchqMPCyC7srLgklubgYJNEHv9zAVa/XgiePNsnaH+DJBHOLFtaW+IyuXQzPPKeo4qlPqhrGHvwqDYYF8KNbsLUKMrj+p9jUaPVBucazN19SH0+TxAX0fxLfHyk2qNyOTT0glIYUZl/hf1aRJVy1UB/C9Luqs6Fs5+9PUDUfh9HkeTdONr7g8qHGaAPT9GTDvT2sShsZ7VqztmFuCy2VtDsGGz/hrAB7vSh+mb4OIVPSjgXEDS1oJE3Z+GqSXFHej0Aa1/wFY9MOAmXCyGsgyAPE5/Oh1Mle+vi8wx8e4/Wv4MvYM7B9Vu4wWdYZ6/9Fz6WLxfTGdHWDyyJsbZ72LXWLMZ/f5qz+sFd9QsAAAAASUVORK5CYII=",
+            icon_email: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAANCAYAAACgu+4kAAAB6UlEQVR4nKWSPYsUQRCGn6ru3R33wO/IA6OLBRXvRDwuMzIQBFFMDfxITU0NDO4fKIicCEaXiBgJBrcIFwgGgmdgYmCg4t66tzPdXVIzK5o7UDDTPf30W2+9Ymb8zxP/vNjPL8bnd5gVcGYxKBnzooAAqqhGEEF6A1haRVyBTb6b3VuB9BUJgpnMAQ2WM8WhChKcoZjfKxV66b4vg9W7yPJF2H+Y0uxBPYa8CzZDtSHGTAgZVVeSEK8Tq3DoaAco42+w+RA5fRmZRlJdKKkgpWAirXQJEdGIhB6ydgfGv5CPow6AJXKaMH35CDt/FVlchiwYARGX6xVgYRFWbtDsbFN/eEMpdQeQGGCgSJqQt54Qjp8knLqG0KO1ww2UIbZ2G14/JXwaESSDlTkARfsVVT8Qg8Lbx1gucOY6kgbIsbPYuVuUF+vkPEbEcCvl3zESrB2VL1Jm5O1ncGCJeHODPHrObPMBGhtiKMxKbL2pUu4APipJDRY9ANbe4MDyY4d6/QpYQ4iJEAwXmLVV/zdI4sEwI5vb1u34j9p3VVM8rFHnClXoqWBuarVvDhgMyaGiTnuEYqj3KIJGp4gHr0ujh85j6kJFYeFgl8S27fevzLY2aL99UwP0IhL74C21BxOSm9b2MjyCXrjLb+ER3NlGKZiKAAAAAElFTkSuQmCC",
+            icon_globe: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAASCAYAAAC9+TVUAAAC80lEQVR4nKWUb2jVdRTGP+d77/117++6zbxrzts23TC3plPzWr5RRuQ2HaIiGKEilVNpYCVBb9V8UdGLVNKKFc0YJfpCpwwdIqgYjLmmKShTuTesdIM76+a4d7t/fid+G7jZoL3o+/o8zznPOc/zFVXl/z4zVYFmR6bs4p0Eyowov/VCbzvcvYwm4mD7ldmLoHoVVL2G5BXLRIz8W47T8ZFy9gj6whIk2gP4wLZBH0O4AhlKwaavkDnLZJIcTafUad+jzoU2dNtBxOuBVe9C2XykYTeYECx9C400wNFmiPaokx6TOk7yoBc6D2H8BvPwGvzaByuaIJOF4EykuRUutCIjigzE0E/XIYl+yIzoqBwd/lv1i3qoakQsP3rxe9SejvNsMZ5b3VA6F/Fk0ftRZGY51G5Fz32OvLoTaneMLdZ5cB0TvQ1vfAnPzYNfzmPebEEySXRgC2ZxI9SsRi+1QCaFWbFdsD3Kz+eRle/JqBz54zYasMFrQfwOMjTorhx8PsSrMG06WH6ksBTuX0MTvyslr8Cju+PXcTo/VnNyH6oh1OsgyT9xrCKwBOPNoeoObFAnhWSTYOfj4owdRPb3yagc8diQH4Lm40guDd/tQt7+GiSHftOEvLwRFtZDz2m43gFbD4FrjVP7Jpy4pBqyHsgPI89HUF9gbDeheWhGIFAIRQsRd6LiakxVvYgnBwXhCY4ti+AUTENunEVnlKHpLPpZI0IQM9CPdhyB7nYYiKIvLse52al65hOkpm58ErFniKz5EE7sQc/sRcprMOlhzO6jUFGJrP8A2XYALZyFhEug7R1MrBdeWouTHtZxs1VvgJqVIEFk+WbUAfrvgeUdu07Xt8iiBqQsggnmQdNhnKJKjOWXp7KjQ4OaO/Y+pu8KWjEfHsUxyUE0XAl3utCiSiQeQ7YcQCKvP8nOpAC6GeLqDzg//YjGY5jMEGr5UNf65UuRul2Y4gX/neInZMm/lFTC/U9cD8AzQSRQgFiBpwjc2n8Afksv9t8xhv0AAAAASUVORK5CYII=",
+            icon_linkedin: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB50lEQVR4nKWSMWtUQRSFvzPzNtkEIeKK5YKNYmGjVaoVBVsbU4nYWZjF0sImphF/gGkCaW3sbMRSWxXEn2CRRkULk817+2au3NmXjQax0PvgcWfmnnPPPTPwnyH/2X2GmbgZsEHOmBlRf662gpC+hIO0oW0+Vb6fU3wcTnKLiQg9oP1LywwsF0wF6XYhADvFgdrUUFPbLmiIqGSYaabyl0hxQgAb+CJ0mzWLBfCs2srnEC/iArJDLTb/nCw6OSL5UdXNVjEFEzfSehiYccXJY59+kextHNpCms5JNScw5/Yis48m3srsbK55Y/BS4mY2e29oN8CdWOkydjRPNbemB1HhtZ62T9J6PB+wD9rK27bGTnzucg27y05WeBcWdYG6aOPQAz8nYydso8zXT4EVz6dnwj17ED+347imbfbJeuXN0HGCWWRt0naGlTyK6/Q57b6YwwITL7RujMDvEYoC31eXG41TBrdwg3gcE8q/uyBDe0UBpcuPmRo1hQ72fe01ZeWYQxMlet5H5GtpHCszu0RmmMZxBexinighG6Vx3IQ8olFbMEfvQN+pqMKSRiwwYqrZvVdcpRHlySxrlR6rZT1r+21OUIf0cGkvNjnbwH1GxM6kkssHnF1bIhBCo6/1ND065t+/xU+zb9XaSTxIGgAAAABJRU5ErkJggg=="
+        };
+
+        let selectedModel = "model1";
+        let customLogoBase64 = "";
+
+        function selectModel(modelId) {
+            selectedModel = modelId;
+            document.querySelectorAll(".radio-card").forEach(card => card.classList.remove("active"));
+            document.getElementById("card_" + modelId).classList.add("active");
+            document.getElementById("card_" + modelId).querySelector("input").checked = true;
+            updateSignature();
+        }
+
+        function updateColors() {
+            const primary = document.getElementById("input_color_primary").value;
+            const secondary = document.getElementById("input_color_secondary").value;
+            
+            // Convert primary hex to rgba-like for shadow
+            document.documentElement.style.setProperty('--primary', primary);
+            document.documentElement.style.setProperty('--secondary', secondary);
+            document.documentElement.style.setProperty('--primary-light', primary + "15");
+        }
+
+        function toggleLogoSource() {
+            const source = document.getElementById("input_logo_source").value;
+            document.getElementById("logo_url_group").style.display = source === "custom_url" ? "block" : "none";
+            document.getElementById("logo_file_group").style.display = source === "custom_file" ? "block" : "none";
+            updateSignature();
+        }
+
+        function triggerFileInput() {
+            document.getElementById("input_custom_logo_file").click();
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            document.getElementById("upload_text").textContent = file.name;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                customLogoBase64 = e.target.result;
+                
+                // Show thumbnail
+                const thumb = document.getElementById("custom_logo_thumb");
+                thumb.src = customLogoBase64;
+                thumb.style.display = "block";
+                
+                updateSignature();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function toggleImageType() {
+            const imageType = document.getElementById("input_image_type").value;
+            const urlGroup = document.getElementById("url_base_group");
+            if (imageType === "hosted") {
+                urlGroup.style.display = "block";
+            } else {
+                urlGroup.style.display = "none";
+            }
+            updateSignature();
+        }
+
+        function getLogoSrc() {
+            const source = document.getElementById("input_logo_source").value;
+            if (source === "custom_file" && customLogoBase64) {
+                return customLogoBase64;
+            } else if (source === "custom_url") {
+                const url = document.getElementById("input_custom_logo_url").value;
+                return url || "https://suaempresa.com.br/assinaturas/logo_custom.png";
+            }
+
+            // Default logo
+            const imageType = document.getElementById("input_image_type").value;
+            if (imageType === "base64") {
+                return IMAGES.logo_placeholder;
+            } else {
+                const urlBase = document.getElementById("input_url_base").value;
+                return urlBase + "logo_placeholder.png";
+            }
+        }
+
+        function getImgSrc(key) {
+            const imageType = document.getElementById("input_image_type").value;
+            if (imageType === "base64") {
+                return IMAGES[key];
+            } else {
+                const urlBase = document.getElementById("input_url_base").value;
+                const filenames = {
+                    icon_phone: "icon_phone.png",
+                    icon_email: "icon_email.png",
+                    icon_globe: "icon_globe.png",
+                    icon_linkedin: "icon_linkedin.png"
+                };
+                return urlBase + filenames[key];
+            }
+        }
+
+        function buildSignatureHtml() {
+            const name = document.getElementById("input_name").value;
+            const lastname = document.getElementById("input_lastname").value;
+            const role = document.getElementById("input_role").value;
+            const phone = document.getElementById("input_phone").value;
+            const email = document.getElementById("input_email").value;
+            const website = document.getElementById("input_website").value;
+            const linkedinUrl = document.getElementById("input_linkedin").value.trim();
+            
+            const colorPrimary = document.getElementById("input_color_primary").value;
+            const colorSecondary = document.getElementById("input_color_secondary").value;
+            
+            // Clean phone for tel link
+            const phoneClean = phone.replace(/[^0-9+]/g, '');
+            const logoSrc = getLogoSrc();
+            const phoneIcon = getImgSrc("icon_phone");
+            const emailIcon = getImgSrc("icon_email");
+            const webIcon = getImgSrc("icon_globe");
+
+            const logoMaxHeight = "114px";
+            const logoMaxWidth = "170px";
+
+            // Count rows
+            let activeRows = 3; // Phone, Email, Website are always there
+            if (linkedinUrl) activeRows++;
+
+            const dividerHeight = 60 + activeRows * 20;
+
+            // LinkedIn row HTML
+            let linkedinRowHtml = "";
+            if (linkedinUrl) {
+                const linkIcon = getImgSrc("icon_linkedin");
+                linkedinRowHtml = `
+              <!-- LinkedIn -->
+              <tr style="height: 22px;">
+                <td valign="middle" style="padding-right: 10px; width: 18px; text-align: center;">
+                  <img src="${linkIcon}" width="16" height="16" alt="" style="display: inline-block; vertical-align: middle; border: 0; outline: none;" />
+                </td>
+                <td valign="middle" style="font-family: 'Segoe UI', Arial, sans-serif; text-align: left;">
+                  <a href="${linkedinUrl}" target="_blank" style="text-decoration: none; color: #1e293b; font-weight: 500;">Linkedin</a>
+                </td>
+              </tr>`;
+            }
+
+            // Render signature based on model
+            if (selectedModel === "model1") {
+                // Model 1: Lateral Layout with vertical divider
+                return `<table cellpadding="0" cellspacing="0" border="0" style="margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; background-color: #ffffff; color: #333333; line-height: 1.2; text-align: left;">
+  <tr>
+    <!-- Logo Column -->
+    <td valign="middle" style="padding-right: 25px; padding-top: 10px; padding-bottom: 10px; text-align: left;">
+      <img src="${logoSrc}" alt="Logo" style="display: block; border: 0; max-height: ${logoMaxHeight}; max-width: ${logoMaxWidth};" />
+    </td>
+    <!-- Linha Divisória Vertical -->
+    <td valign="middle" style="width: 2px; height: ${dividerHeight}px; background-color: ${colorPrimary}; padding: 0; margin: 0;">
+      <table cellpadding="0" cellspacing="0" border="0" style="width: 2px; height: ${dividerHeight}px; background-color: ${colorPrimary}; border-collapse: collapse;">
+        <tr><td style="font-size: 1px; line-height: 1px; background-color: ${colorPrimary};">&nbsp;</td></tr>
+      </table>
+    </td>
+    <!-- Text Column -->
+    <td valign="middle" style="padding-left: 25px; font-family: 'Segoe UI', Arial, sans-serif; text-align: left;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; text-align: left;">
+        <tr>
+          <td style="padding-bottom: 3px; text-align: left;">
+            <span style="font-size: 21px; font-weight: bold; color: #000000; font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: -0.5px;">${name} <span style="color: ${colorPrimary}; font-weight: 800;">${lastname.toUpperCase()}</span></span>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 8px; text-align: left;">
+            <span style="font-size: 10.5px; font-weight: bold; color: #000000; letter-spacing: 0.8px; font-family: 'Segoe UI', Arial, sans-serif; text-transform: uppercase;">${role}</span>
+          </td>
+        </tr>
+        <!-- Color Separator -->
+        <tr>
+          <td style="padding-bottom: 12px; text-align: left;">
+            <table cellpadding="0" cellspacing="0" border="0" style="width: 32px; height: 2px; background-color: ${colorSecondary}; border-collapse: collapse;">
+              <tr><td style="font-size: 1px; line-height: 1px; background-color: ${colorSecondary}; width: 32px; height: 2px;">&nbsp;</td></tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Contacts -->
+        <tr>
+          <td style="text-align: left;">
+            <table cellpadding="0" cellspacing="0" border="0" style="font-size: 12.5px; color: #1e293b; font-family: 'Segoe UI', Arial, sans-serif; border-collapse: collapse; text-align: left;">
+              <!-- Telefone -->
+              <tr style="height: 22px;">
+                <td valign="middle" style="padding-right: 10px; width: 18px; text-align: center;">
+                  <img src="${phoneIcon}" width="15" height="14" alt="" style="display: inline-block; vertical-align: middle; border: 0; outline: none;" />
+                </td>
+                <td valign="middle" style="font-family: 'Segoe UI', Arial, sans-serif; text-align: left;">
+                  <a href="tel:${phoneClean}" style="text-decoration: none; color: #1e293b; font-weight: 500;">${phone}</a>
+                </td>
+              </tr>
+              <!-- E-mail -->
+              <tr style="height: 22px;">
+                <td valign="middle" style="padding-right: 10px; width: 18px; text-align: center;">
+                  <img src="${emailIcon}" width="16" height="13" alt="" style="display: inline-block; vertical-align: middle; border: 0; outline: none;" />
+                </td>
+                <td valign="middle" style="font-family: 'Segoe UI', Arial, sans-serif; text-align: left;">
+                  <a href="mailto:${email}" style="text-decoration: none; color: #1e293b; font-weight: 500;">${email}</a>
+                </td>
+              </tr>
+              <!-- Website -->
+              <tr style="height: 22px;">
+                <td valign="middle" style="padding-right: 10px; width: 18px; text-align: center;">
+                  <img src="${webIcon}" width="17" height="18" alt="" style="display: inline-block; vertical-align: middle; border: 0; outline: none;" />
+                </td>
+                <td valign="middle" style="font-family: 'Segoe UI', Arial, sans-serif; text-align: left;">
+                  <a href="https://${website}" target="_blank" style="text-decoration: none; color: #1e293b; font-weight: 500;">${website}</a>
+                </td>
+              </tr>${linkedinRowHtml}
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+            } else {
+                // Model 2: Stacked (Vertical) Layout
+                return `<table cellpadding="0" cellspacing="0" border="0" style="margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; background-color: #ffffff; color: #333333; line-height: 1.2; text-align: left;">
+  <tr>
+    <td style="text-align: left; padding-bottom: 15px;">
+      <img src="${logoSrc}" alt="Logo" style="display: block; border: 0; max-height: ${logoMaxHeight}; max-width: ${logoMaxWidth};" />
+    </td>
+  </tr>
+  <tr>
+    <td valign="middle" style="font-family: 'Segoe UI', Arial, sans-serif; text-align: left;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; text-align: left;">
+        <tr>
+          <td style="padding-bottom: 2px; text-align: left;">
+            <span style="font-size: 20px; font-weight: bold; color: #000000; font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: -0.5px;">${name} <span style="color: ${colorPrimary}; font-weight: 800;">${lastname.toUpperCase()}</span></span>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 6px; text-align: left;">
+            <span style="font-size: 10px; font-weight: bold; color: #000000; letter-spacing: 0.8px; font-family: 'Segoe UI', Arial, sans-serif; text-transform: uppercase;">${role}</span>
+          </td>
+        </tr>
+        <!-- Color Separator -->
+        <tr>
+          <td style="padding-bottom: 10px; text-align: left;">
+            <table cellpadding="0" cellspacing="0" border="0" style="width: 32px; height: 2px; background-color: ${colorSecondary}; border-collapse: collapse;">
+              <tr><td style="font-size: 1px; line-height: 1px; background-color: ${colorSecondary}; width: 32px; height: 2px;">&nbsp;</td></tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Contacts -->
+        <tr>
+          <td style="text-align: left;">
+            <table cellpadding="0" cellspacing="0" border="0" style="font-size: 12.5px; color: #1e293b; font-family: 'Segoe UI', Arial, sans-serif; border-collapse: collapse; text-align: left;">
+              <!-- Telefone -->
+              <tr style="height: 22px;">
+                <td valign="middle" style="padding-right: 10px; width: 18px; text-align: center;">
+                  <img src="${phoneIcon}" width="15" height="14" alt="" style="display: inline-block; vertical-align: middle; border: 0; outline: none;" />
+                </td>
+                <td valign="middle" style="font-family: 'Segoe UI', Arial, sans-serif; text-align: left;">
+                  <a href="tel:${phoneClean}" style="text-decoration: none; color: #1e293b; font-weight: 500;">${phone}</a>
+                </td>
+              </tr>
+              <!-- E-mail -->
+              <tr style="height: 22px;">
+                <td valign="middle" style="padding-right: 10px; width: 18px; text-align: center;">
+                  <img src="${emailIcon}" width="16" height="13" alt="" style="display: inline-block; vertical-align: middle; border: 0; outline: none;" />
+                </td>
+                <td valign="middle" style="font-family: 'Segoe UI', Arial, sans-serif; text-align: left;">
+                  <a href="mailto:${email}" style="text-decoration: none; color: #1e293b; font-weight: 500;">${email}</a>
+                </td>
+              </tr>
+              <!-- Website -->
+              <tr style="height: 22px;">
+                <td valign="middle" style="padding-right: 10px; width: 18px; text-align: center;">
+                  <img src="${webIcon}" width="17" height="18" alt="" style="display: inline-block; vertical-align: middle; border: 0; outline: none;" />
+                </td>
+                <td valign="middle" style="font-family: 'Segoe UI', Arial, sans-serif; text-align: left;">
+                  <a href="https://${website}" target="_blank" style="text-decoration: none; color: #1e293b; font-weight: 500;">${website}</a>
+                </td>
+              </tr>${linkedinRowHtml}
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+            }
+        }
+
+        function updateSignature() {
+            const html = buildSignatureHtml();
+            document.getElementById("signature_container").innerHTML = html;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2000);
+        }
+
+        async function copySignature() {
+            const signatureContainer = document.getElementById("signature_container");
+            
+            try {
+                // Standard copy for formatted HTML (Rich Text)
+                const range = document.createRange();
+                range.selectNode(signatureContainer);
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                document.execCommand("copy");
+                window.getSelection().removeAllRanges();
+                
+                showToast("Assinatura copiada! Cole direto no seu email (Ctrl + V).");
+            } catch (err) {
+                // Fallback: Copy as raw HTML text
+                const html = buildSignatureHtml();
+                await navigator.clipboard.writeText(html);
+                showToast("Copiado como código HTML (fallback).");
+            }
+        }
+
+        // Initialize preview
+        updateSignature();
+    </script>
+</body>
+</html>
